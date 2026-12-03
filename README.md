@@ -4,7 +4,7 @@ Aplicativo para Windows que abre o Claude Desktop oficial com duas ou mais conta
 
 ## Instalação
 
-Requer Windows 10 (2004 ou mais recente) ou Windows 11 de 64 bits e o [Claude Desktop oficial](https://claude.com/download). O instalador inclui o runtime .NET e instala o Claude Perfis para o usuário atual.
+A versão 1.4.0 foi validada no Windows 11 x64 com o Claude Desktop oficial instalado como pacote MSIX. O instalador inclui o runtime .NET e coloca o app na pasta do usuário atual. [Baixar o Claude Desktop](https://claude.com/download)
 
 Baixe o arquivo `ClaudePerfis-1.4.0-win-x64.msi` na [página de versões](https://github.com/LorranX/claude-perfis/releases). O instalador desta versão não tem assinatura digital. Abra **Claude Perfis** pelo menu Iniciar.
 
@@ -25,7 +25,7 @@ Claude Perfis é um projeto independente da Anthropic. A autenticação acontece
 
 ## Compilar
 
-No Windows, instale o SDK .NET 10 e o WiX 6 (a versão 1.4.0 foi compilada com WiX 6.0.2). Na pasta `windows`, execute no PowerShell:
+No Windows, instale o SDK .NET 10 e o WiX 6 (a versão 1.4.0 foi compilada com WiX 6.0.2). Execute os comandos abaixo no PowerShell, na pasta `windows`.
 
 ```powershell
 dotnet run --project ..\tests\Smoke.csproj -c Release
