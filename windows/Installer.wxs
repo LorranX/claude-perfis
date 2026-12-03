@@ -1,0 +1,57 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <Package Name="Claude Perfis" Manufacturer="Claude Perfis" Version="1.4.0" Language="1046"
+             UpgradeCode="4BB8EC3F-A1B9-491E-9435-FA42F66E3774" Scope="perUser">
+        <MajorUpgrade Schedule="afterInstallExecute" DowngradeErrorMessage="Já existe uma versão mais recente do Claude Perfis."/>
+        <MediaTemplate EmbedCab="yes"/>
+        <Icon Id="AppIcon" SourceFile="ClaudePerfis.ico"/>
+        <Property Id="ARPPRODUCTICON" Value="AppIcon"/>
+        <Property Id="ARPNOMODIFY" Value="1"/>
+
+        <StandardDirectory Id="LocalAppDataFolder">
+            <Directory Id="UserPrograms" Name="Programs">
+                <Directory Id="AppFolder" Name="ClaudePerfis">
+                    <Component Id="Application" Guid="6EFBCECD-CB0F-4FA2-AB59-7E93D336831B">
+                        <File Id="ClaudePerfisExe" Name="ClaudePerfis-1.4.0.exe" Source="$(var.PublishDir)\ClaudePerfis.exe" KeyPath="yes"/>
+                    </Component>
+                    <Component Id="LinkHandler" Guid="537AF865-FCD1-4E32-9EDC-BAF77ED3693C">
+                        <RegistryKey Root="HKCU" Key="Software\Classes\AIBrain.ClaudePerfis.Url" ForceDeleteOnUninstall="yes">
+                            <RegistryValue Type="string" Value="Claude Perfis"/>
+                            <RegistryValue Name="FriendlyTypeName" Type="string" Value="Claude Perfis"/>
+                            <RegistryValue Name="URL Protocol" Type="string" Value=""/>
+                            <RegistryKey Key="DefaultIcon">
+                                <RegistryValue Type="string" Value='"[#ClaudePerfisExe]",0'/>
+                            </RegistryKey>
+                            <RegistryKey Key="Application">
+                                <RegistryValue Name="ApplicationName" Type="string" Value="Claude Perfis"/>
+                            </RegistryKey>
+                            <RegistryKey Key="shell\open\command">
+                                <RegistryValue Type="string" Value='"[#ClaudePerfisExe]" --link "%1"' KeyPath="yes"/>
+                            </RegistryKey>
+                        </RegistryKey>
+                        <RegistryKey Root="HKCU" Key="Software\AIBrain\ClaudePerfis\Capabilities" ForceDeleteOnUninstall="yes">
+                            <RegistryValue Name="ApplicationName" Type="string" Value="Claude Perfis"/>
+                            <RegistryValue Name="ApplicationDescription" Type="string" Value="Escolha qual perfil do Claude Desktop recebe um link."/>
+                            <RegistryKey Key="UrlAssociations">
+                                <RegistryValue Name="claude" Type="string" Value="AIBrain.ClaudePerfis.Url"/>
+                            </RegistryKey>
+                        </RegistryKey>
+                        <RegistryValue Root="HKCU" Key="Software\RegisteredApplications" Name="Claude Perfis"
+                                       Type="string" Value="Software\AIBrain\ClaudePerfis\Capabilities"/>
+                    </Component>
+                </Directory>
+            </Directory>
+        </StandardDirectory>
+        <StandardDirectory Id="ProgramMenuFolder">
+            <Component Id="StartMenu" Guid="58FA4ADD-3015-433C-97FC-416559462660">
+                <Shortcut Id="StartShortcut" Name="Claude Perfis" Target="[#ClaudePerfisExe]"
+                          WorkingDirectory="AppFolder" Description="Gerencie as contas do Claude Desktop" Icon="AppIcon"/>
+                <RegistryValue Root="HKCU" Key="Software\AIBrain\ClaudePerfis" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+        </StandardDirectory>
+        <Feature Id="Main" Title="Claude Perfis" Level="1">
+            <ComponentRef Id="Application"/>
+            <ComponentRef Id="LinkHandler"/>
+            <ComponentRef Id="StartMenu"/>
+        </Feature>
+    </Package>
+</Wix>

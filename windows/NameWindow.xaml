@@ -1,0 +1,18 @@
+<Window x:Class="ClaudePerfis.NameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Novo perfil" Icon="ClaudePerfis.ico" Width="444" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" ShowInTaskbar="False" Style="{StaticResource AppWindow}">
+    <StackPanel Margin="23" KeyboardNavigation.TabNavigation="Cycle">
+        <Label Target="{Binding ElementName=ProfileName}" Content="Nome do perfil ou projeto" Padding="0" Margin="0,0,0,8"
+               FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+        <TextBox x:Name="ProfileName" Padding="9,8" BorderBrush="{StaticResource Border}" MaxLength="48"
+                 Background="{StaticResource Panel}" Foreground="{StaticResource Ink}" CaretBrush="{StaticResource Ink}"/>
+        <TextBlock x:Name="Error" Foreground="{StaticResource ErrorInk}" TextWrapping="Wrap" Margin="0,8,0,0"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,13,0,0">
+            <Button Content="Cancelar" Style="{StaticResource Action}" IsCancel="True" Margin="0,0,8,0"/>
+            <Button Content="Criar perfil" Style="{StaticResource PrimaryAction}" IsDefault="True" Click="Save"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,29 @@
+<Window x:Class="ClaudePerfis.LinkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Abrir link do Claude" Icon="ClaudePerfis.ico" Width="490" Height="391" MinWidth="440" MinHeight="350"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource AppWindow}">
+    <Grid Margin="23">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Qual perfil deve abrir o link?" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Text="Para concluir o login, selecione o perfil em que você iniciou a entrada."
+                   TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,5,0,14"/>
+        <ListBox x:Name="Profiles" Grid.Row="2" BorderThickness="0" Background="Transparent"
+                 ItemContainerStyle="{StaticResource ProfileRow}" ItemTemplate="{StaticResource ProfileItem}"
+                 AutomationProperties.Name="Perfil de destino" SelectionChanged="ProfileChanged" MouseDoubleClick="OpenLink"/>
+        <TextBlock x:Name="Error" Grid.Row="3" Foreground="{StaticResource ErrorInk}" TextWrapping="Wrap" Margin="0,5,0,0"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="CancelButton" Content="Cancelar" Style="{StaticResource Action}" IsCancel="True"
+                    Margin="0,0,8,0" Click="Cancel"/>
+            <Button x:Name="OpenButton" Content="Abrir neste perfil" Style="{StaticResource PrimaryAction}"
+                    IsEnabled="False" IsDefault="True" Click="OpenLink"/>
+        </StackPanel>
+    </Grid>
+</Window>
